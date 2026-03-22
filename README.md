@@ -1,9 +1,9 @@
-﻿#  A Reproduction Attempt based on the Research Finding of 2025 OOPSLA -Guarding the privacy of Label-Only Access to Neural Network Classifiers via Formal Verification conference 
+#  Reproduction of the research work Guarding the Privacy of Label-Only Access to Neural Network Classifiers via iDP Verification (2025 OOPSLA)
 
 ## Overview
-This paper focuses on the privacy leakage risk of neural network classifiers under label-only access, and proposes an access mechanism based on individual differential privacy (iDP). Formal verification techniques are introduced to compute a deterministic bound called iDP-DB to minimize access noise.Under a label-only query setting, verify and ensure that the neural network does not leak sensitive information from the training set, while minimizing the loss of classification accuracy while preserving privacy.
+This paper focuses on the privacy leakage risk posed by neural network classifiers under label-only access and proposes an access mechanism based on individual differential privacy (iDP). Formal verification techniques are introduced to compute a deterministic bound, iDP-DB, to minimize access noise. Under a label-only query setting, verify that the neural network does not leak sensitive information from the training set while minimizing classification accuracy loss and preserving privacy.
 ## Core Functionalities
-Define the formal definition of iDP label access.Introduce iDP Deterministic Bound (iDP-DB) to define the input space that achieves privacy protection without noise.Utilize formal verification (mixed-integer linear programming, hypernetworks, branch-and-bound) to accurately compute iDP-DB.Evaluate on multiple sensitive datasets, showing that it provides privacy guarantees with minimal accuracy loss.
+Define the formal definition of iDP label access. Introduce iDP Deterministic Bound (iDP-DB) to define the input space that achieves privacy protection without noise. Utilize formal verification (mixed-integer linear programming, hypernetworks, branch-and-bound) to accurately compute iDP-DB. Evaluate on multiple sensitive datasets, showing that it provides privacy guarantees with minimal accuracy loss.
 ## Download & Installation 
 ###  Installation Steps 
 #### **Step 1:** Install Conda
@@ -26,11 +26,11 @@ conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r
 `conda create -n lucid_min python=3.9 -y -q`
 #### **Step 6:** Activate the new environment
 `conda activate lucid_min`
-**Verify the Python version (python 3.9.25)**
+**Verify the Python version (Python 3.9.25)**
 `python --version`
 **Exit**
 `conda deactivate` first time enters base, second time returns to Linux shell
-`exit` closes the current shell, exiting the remote SSH, terminal, or terminal emulator window.
+`exit` closes the current shell and exits the remote SSH, terminal, or terminal emulator window.
 #### **Step 7:** Install dependencies
 ```
 conda activate lucid_min
@@ -115,7 +115,7 @@ python LUCID_inference.py --dataset crypto --model_arch CNN --model_path ./model
 |model_path    |Full model path|
 |model_arch    |Network architecture: 2x50 | 2x100 | 4x30 | CNN         |
 |dataset Dataset|adult | credit | crypto | twitter|
-|bounds|iDP-DB in both directions bound, format: b1, b2   |
+|bounds|iDP-DB in both directions, bound, format: b1, b2   |
 |t|Target class (1-based)     |
 |backend |auto (default) | approx | gurobi              |
 |eps  |Privacy budget ε (smaller for stronger protection; 0 = strongest privacy)      |
@@ -143,7 +143,7 @@ run_lucid.py --dataset adult --model_arch 2x50 --eps 1
 [Step 2] LUCID iDP inference  (ε=1.0)
 ============================================================
   Test accuracy              : 82.8327%
-  Test accuracy (iDP, ε=1.0) : 82.7959%
+  Test accuracy (iDP, ε=1.0): 82.7959%
 
 Done.
 ```
@@ -167,7 +167,7 @@ run_lucid.py --dataset crypto --model_arch CNN --eps 1
 [Step 2] LUCID iDP inference  (ε=1.0)
 ============================================================
   Test accuracy              : 98.8333%
-  Test accuracy (iDP, ε=1.0) : 95.0833%
+  Test accuracy (iDP, ε=1.0): 95.0833%
 
 Done.
 ```
